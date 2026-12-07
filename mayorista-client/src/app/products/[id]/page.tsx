@@ -18,7 +18,7 @@ const ProductPage = ({ params }: { params: Promise<{ id: string }> }) => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/products/mayorista/${id}`);
+        const response = await fetch(`${API_BASE_URL}/products/${id}`);
         if (!response.ok) {
           throw new Error("Error al cargar producto");
         }

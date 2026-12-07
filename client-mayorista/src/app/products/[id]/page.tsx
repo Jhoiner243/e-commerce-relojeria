@@ -6,7 +6,6 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import React from "react";
 import ProductWhatsAppButton from "../../../components/ProductWhatsAppButton";
-import { formatCurrency } from "../../../utils/format-currency";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3003/api";
 
@@ -136,7 +135,7 @@ const ProductPage = ({ params }: { params: Promise<{ id: string }> }) => {
         </div>
 
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-          <div className="griformatCurrency(product.mayoristaPrice)d grid-cols-1 lg:grid-cols-2 gap-8 p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8">
             {/* IMAGE SECTION */}
             <div className="space-y-4">
               <div className="relative aspect-[4/5] bg-gray-100 rounded-lg overflow-hidden">
@@ -188,13 +187,6 @@ const ProductPage = ({ params }: { params: Promise<{ id: string }> }) => {
                   </div>
                   <span className="text-sm text-gray-500">(5.0)</span>
                 </div>
-              </div>
-
-              {/* Price */}
-              <div className="border-b border-gray-200 pb-4">
-                <p className="text-4xl font-bold text-gray-900">
-                  {product.mayorista && product.mayoristaPrice ? formatCurrency(product.mayoristaPrice) : "N/A"}
-                </p>
               </div>
 
               {/* Description */}
